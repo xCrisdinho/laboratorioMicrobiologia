@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Evaluación - Cultivo y Antibiograma</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="fondo-cuestionario">
+
+    <div class="contenedor-cuestionario">
+        <a href="index.html" class="enlace-volver">⬅ Volver al Menú Principal</a>
+        
+        <div class="cabecera-cuestionario">
+            <h1>📝 Cuestionario de Evaluación</h1>
+            <p>Demuestra tus conocimientos sobre microbiología clínica. Responde a las 5 preguntas teóricas y analiza las 5 imágenes de casos prácticos.</p>
+        </div>
+
+        <div id="contenedor-preguntas"></div>
+
+        <button id="btn-corregir" onclick="corregirCuestionario()" class="btn-primario btn-ancho">Entregar y Corregir</button>
+
+        <div id="resultado-examen" class="resultado-oculto"></div>
+    </div>
+
+    <script src="cuestionario.js"></script>
+</body>
+</html>

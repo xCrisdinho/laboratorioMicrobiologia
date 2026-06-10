@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador: Cultivo y Antibiograma (Bachillerato)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Laboratorio de Microbiología Clínica</h1>
+    
+    <a href="index.html" style="color: #0078D7; text-decoration: none; font-weight: bold; display: block; margin-bottom: 20px;">⬅ Volver al Menú Principal</a>
+    
+    <div class="menu-superior">
+        <div class="panel-controles">
+            <h3>Fase 1: Cultivo</h3>
+            <button id="btn-preparar" onclick="prepararMedio()">1. Preparar Medio</button>
+            <button id="btn-sembrar" onclick="sembrar()" disabled>2. Sembrar</button>
+            <button id="btn-incubar1" onclick="incubarCultivo()" disabled>3. Incubar</button>
+        </div>
+
+        <div class="panel-controles">
+            <h3>Fase 2: Crecimiento</h3>
+            <button id="btn-lag" onclick="faseLag()" disabled>1. Adaptación</button>
+            <button id="btn-log" onclick="faseLog()" disabled>2. Exponencial</button>
+            <button id="btn-est" onclick="faseEstacionaria()" disabled>3. Estacionaria</button>
+            <button id="btn-muerte" onclick="faseMuerte()" disabled>4. Muerte</button>
+        </div>
+        
+        <div class="panel-controles">
+            <h3>Fase 3: Antibiograma</h3>
+            <button id="btn-antibioticos" onclick="ponerAntibioticos()" disabled>1. Aplicar Antibióticos</button>
+            <button id="btn-incubar2" onclick="incubarAntibiograma()" disabled>2. Incubar y Leer</button>
+        </div>
+    </div>
+
+    <div class="zona-media">
+        <div class="zona-placa" id="contenedor-placa">
+            <svg id="placa-petri" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                <circle id="base-placa" cx="200" cy="200" r="190" />
+                <g id="capa-siembra"></g>
+                <g id="capa-antibioticos"></g>
+            </svg>
+        </div>
+
+        <div id="zona-grafica" class="zona-grafica" style="display: none;">
+            <svg viewBox="0 0 400 300" class="svg-grafica">
+                <line x1="40" y1="260" x2="380" y2="260" stroke="black" stroke-width="3"/>
+                <line x1="40" y1="260" x2="40" y2="20" stroke="black" stroke-width="3"/>
+                <polygon points="380,252 395,260 380,268" fill="black" />
+                <polygon points="32,20 40,5 48,20" fill="black" />
+                
+                <text x="210" y="295" text-anchor="middle" font-weight="bold" class="label-eje">Tiempo</text>
+                <text x="-140" y="25" transform="rotate(-90)" text-anchor="middle" font-weight="bold" class="label-eje">Número de bacterias</text>
+                
+                <path id="curva-crecimiento" d="" fill="none" stroke="#d9534f" stroke-width="6" stroke-linejoin="round" />
+
+                <text id="label-fase-lag" x="45" y="215" font-weight="bold" fill="#555" class="label-fase-interna" style="display: none; font-size: 13px;">Fase de adaptación</text>
+                <text id="label-fase-log" x="90" y="140" font-weight="bold" fill="#555" class="label-fase-interna" style="display: none; font-size: 13px;">Fase exponencial</text>
+                <text id="label-fase-est" x="190" y="65" font-weight="bold" fill="#555" class="label-fase-interna" style="display: none; font-size: 13px;">Fase estacionaria</text>
+                <text id="label-fase-muerte" x="290" y="160" font-weight="bold" fill="#555" class="label-fase-interna" style="display: none; font-size: 13px;">Fase de muerte</text>
+            </svg>
+            
+            <div id="textos-crecimiento" class="textos-crecimiento"></div>
+        </div>
+
+        <div id="tarjeta-curiosidad" class="tarjeta-curiosidad" style="display: none;">
+            <div class="icono-bombilla">💡</div>
+            <div class="contenido-curiosidad">
+                <strong>¿Sabías que...?</strong>
+                <p>Hay algunos medios de cultivo que necesitan ser <b>autoclavados</b> antes de la siembra para garantizar una esterilidad total.</p>
+            </div>
+        </div>
+
+        <div id="zona-resultados" class="zona-resultados"></div>
+    </div>
+
+    <div class="zona-inferior" id="zona-inferior">
+        <div id="caja-explicacion" class="caja-explicacion">
+            <h4>Pizarra del Laboratorio 📝</h4>
+            <p id="texto-explicacion">Selecciona "Preparar Medio" en el menú superior para comenzar la práctica.</p>
+        </div>
+    </div>
+
+    <div id="bocadillo-tooltip"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

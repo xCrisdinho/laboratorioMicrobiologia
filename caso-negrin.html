@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Caso Clínico: H.U. Dr. Negrín</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="fondo-cuestionario">
+
+    <div class="contenedor-cuestionario" style="max-width: 1100px;">
+        <a href="index.html" class="enlace-volver">⬅ Volver al Menú Principal</a>
+        
+        <div class="cabecera-cuestionario" style="border-bottom-color: #00897b;">
+            <h1 style="color: #00695c;">🏥 Caso Clínico: Hospital Universitario Dr. Negrín</h1>
+            <p><strong>Paciente:</strong> Un agricultor de la explotación ha sido ingresado en el hospital debido a una infección cutánea grave adquirida en el tanque de riego. Realizamos un antibiograma de urgencia para identificar el tratamiento idóneo.</p>
+            <p><strong>Tu tarea:</strong> Usa la regla virtual para medir los halos. Anota los milímetros como guía de laboratorio y selecciona la interpretación clínica adecuada en el desplegable (<em>Nota: El sistema evaluará exclusivamente que la catalogación S, I, R sea la correcta</em>).</p>
+        </div>
+
+        <div class="layout-negrin">
+            <div class="zona-placa-negrin">
+                <svg id="placa-negrin" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="cursor: crosshair;">
+                    <circle id="base-placa" cx="200" cy="200" r="190" fill="#f5f5dc" stroke="#dcdcdc" stroke-width="8" opacity="0.9" />
+                    <g id="capa-cultivo"></g>
+                    <g id="capa-discos"></g>
+                    <g id="capa-regla"></g>
+                </svg>
+            </div>
+
+            <div class="zona-informe">
+                
+                <div class="chivato-clinico">
+                    <h4>📋 Criterios de Sensibilidad (EUCAST)</h4>
+                    <ul>
+                        <li><span style="color: #d9534f; font-weight: bold;">🔴 Resistente (R):</span> ≤ 14 mm</li>
+                        <li><span style="color: #f0ad4e; font-weight: bold;">🟡 Intermedio (I):</span> 15 - 19 mm</li>
+                        <li><span style="color: #5cb85c; font-weight: bold;">🟢 Sensible (S):</span> ≥ 20 mm</li>
+                    </ul>
+                </div>
+
+                <div class="formulario-negrin">
+                    <h4>📝 Informe Técnico de Susceptibilidad</h4>
+                    <table class="tabla-informe">
+                        <thead>
+                            <tr>
+                                <th>Antibiótico</th>
+                                <th>Tu Medición</th>
+                                <th>Interpretación Clínica</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>AMX</strong> (Amoxicilina)</td>
+                                <td><input type="number" id="amx-mm" placeholder="mm"></td>
+                                <td>
+                                    <select id="amx-cat">
+                                        <option value="">- Selecciona -</option>
+                                        <option value="S">Sensible (S)</option>
+                                        <option value="I">Intermedio (I)</option>
+                                        <option value="R">Resistente (R)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>PEN</strong> (Penicilina)</td>
+                                <td><input type="number" id="pen-mm" placeholder="mm"></td>
+                                <td>
+                                    <select id="pen-cat">
+                                        <option value="">- Selecciona -</option>
+                                        <option value="S">Sensible (S)</option>
+                                        <option value="I">Intermedio (I)</option>
+                                        <option value="R">Resistente (R)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>LEV</strong> (Levofloxacino)</td>
+                                <td><input type="number" id="lev-mm" placeholder="mm"></td>
+                                <td>
+                                    <select id="lev-cat">
+                                        <option value="">- Selecciona -</option>
+                                        <option value="S">Sensible (S)</option>
+                                        <option value="I">Intermedio (I)</option>
+                                        <option value="R">Resistente (R)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>CIP</strong> (Ciprofloxacino)</td>
+                                <td><input type="number" id="cip-mm" placeholder="mm"></td>
+                                <td>
+                                    <select id="cip-cat">
+                                        <option value="">- Selecciona -</option>
+                                        <option value="S">Sensible (S)</option>
+                                        <option value="I">Intermedio (I)</option>
+                                        <option value="R">Resistente (R)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button id="btn-validar-informe" onclick="validarInforme()" class="btn-primario" style="background-color: #00897b; width: 100%; margin-top: 20px;">Firmar y Validar Informe</button>
+                    
+                    <div id="resultado-negrin" class="resultado-oculto"></div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="caso-negrin.js"></script>
+</body>
+</html>
